@@ -1,0 +1,235 @@
+<div class="app-container">
+  <!-- Header -->
+  <div class="header-section">
+    <div class="header-card">
+      <h1 class="main-title">Portfolio Builder</h1>
+      <p class="subtitle">Create your professional portfolio in minutes</p>
+    </div>
+  </div>
+
+  <div class="tab-navigation">
+    <button 
+      class="tab-btn" 
+      [class.active]="activeTab === 'edit'"
+      (click)="activeTab = 'edit'">
+      <span class="icon">✏️</span>
+      Edit
+    </button>
+    <button 
+      class="tab-btn" 
+      [class.active]="activeTab === 'preview'"
+      (click)="activeTab = 'preview'">
+      <span class="icon">👁️</span>
+      Preview
+    </button>
+  </div>
+
+  <div class="main-grid">
+    <div class="edit-panel" *ngIf="activeTab === 'edit'">
+      <div class="card">
+        <h2 class="card-title">Basic Information</h2>
+        <div class="form-group">
+          <input 
+            class="input-field" 
+            placeholder="Full Name"
+            [(ngModel)]="model.name" />
+          <input 
+            class="input-field" 
+            placeholder="Professional Title"
+            [(ngModel)]="model.title" />
+          <textarea 
+            class="input-field textarea" 
+            placeholder="About Me"
+            rows="4"
+            [(ngModel)]="model.about"></textarea>
+          <div class="input-row">
+            <input 
+              class="input-field" 
+              placeholder="Email"
+              [(ngModel)]="model.email" />
+            <input 
+              class="input-field" 
+              placeholder="Phone"
+              [(ngModel)]="model.phone" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Skills</h2>
+        <div class="input-group-flex">
+          <input 
+            class="input-field flex-grow" 
+            placeholder="e.g. JavaScript"
+            [(ngModel)]="skillName"
+            (keyup.enter)="addSkill()" />
+          <button class="btn-icon" (click)="addSkill()">
+            <span class="icon">➕</span>
+          </button>
+        </div>
+        <div class="badge-container">
+          <span 
+            class="badge" 
+            *ngFor="let s of model.skills; let i=index">
+            {{s.name}}
+            <button class="badge-close" (click)="removeSkill(i)">×</button>
+          </span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Projects</h2>
+        <div class="form-group">
+          <input 
+            class="input-field" 
+            placeholder="Project Title"
+            [(ngModel)]="proj.title" />
+          <input 
+            class="input-field" 
+            placeholder="Project Link (optional)"
+            [(ngModel)]="proj.link" />
+          <textarea 
+            class="input-field textarea" 
+            placeholder="Description"
+            rows="3"
+            [(ngModel)]="proj.description"></textarea>
+          <button class="btn-primary" (click)="addProject()">
+            <span class="icon">📁</span>
+            Add Project
+          </button>
+        </div>
+        <div class="list-items">
+          <div 
+            class="list-item" 
+            *ngFor="let p of model.projects; let i=index">
+            <span class="list-item-text">{{p.title}}</span>
+            <button class="btn-delete" (click)="removeProject(i)">×</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Education</h2>
+        <div class="form-group">
+          <input 
+            class="input-field" 
+            placeholder="School/University"
+            [(ngModel)]="edu.school" />
+          <input 
+            class="input-field" 
+            placeholder="Degree"
+            [(ngModel)]="edu.degree" />
+          <div class="input-row">
+            <input 
+              class="input-field" 
+              placeholder="From"
+              [(ngModel)]="edu.from" />
+            <input 
+              class="input-field" 
+              placeholder="To"
+              [(ngModel)]="edu.to" />
+          </div>
+          <button class="btn-primary" (click)="addEducation()">
+            <span class="icon">📚</span>
+            Add Education
+          </button>
+        </div>
+        <div class="list-items">
+          <div 
+            class="list-item-edu" 
+            *ngFor="let e of model.education; let i=index">
+            <div class="list-item-content">
+              <div class="list-item-title">{{e.degree}}</div>
+              <div class="list-item-subtitle">{{e.school}}</div>
+            </div>
+            <button class="btn-delete" (click)="removeEducation(i)">×</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="preview-panel" *ngIf="activeTab === 'preview'">
+      <div class="preview-card">
+        <div class="preview-header">
+          <h1 class="preview-name">{{model.name || 'Your Name'}}</h1>
+          <p class="preview-title">{{model.title || 'Your Title'}}</p>
+          <p class="preview-about">{{model.about || 'Your professional summary will appear here...'}}</p>
+          <div class="preview-contact">
+            <span *ngIf="model.email">📧 {{model.email}}</span>
+            <span *ngIf="model.phone">📱 {{model.phone}}</span>
+          </div>
+        </div>
+
+        <div class="preview-section" *ngIf="model.skills.length > 0">
+          <h3 class="preview-section-title">Skills</h3>
+          <div class="badge-container">
+            <span class="badge" *ngFor="let s of model.skills">{{s.name}}</span>
+          </div>
+        </div>
+
+        <div class="preview-section" *ngIf="model.projects.length > 0">
+          <h3 class="preview-section-title">Projects</h3>
+          <div class="preview-project" *ngFor="let p of model.projects">
+            <h4 class="preview-project-title">{{p.title}}</h4>
+            <p class="preview-project-desc">{{p.description}}</p>
+            <a 
+              *ngIf="p.link" 
+              [href]="p.link" 
+              target="_blank" 
+              class="preview-link">
+              View Project →
+            </a>
+          </div>
+        </div>
+
+        <div class="preview-section" *ngIf="model.education.length > 0">
+          <h3 class="preview-section-title">Education</h3>
+          <div class="preview-edu" *ngFor="let e of model.education">
+            <h4 class="preview-edu-title">{{e.degree}}</h4>
+            <p class="preview-edu-school">{{e.school}}</p>
+            <p class="preview-edu-years">
+              {{e.from}} <span *ngIf="e.to">- {{e.to}}</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar">
+      <div class="card">
+        <h3 class="card-title-small">Actions</h3>
+        <div class="button-group">
+          <button class="btn-success" (click)="saveVersion()">
+            <span class="icon">💾</span>
+            Save Version
+          </button>
+          <button class="btn-info" (click)="export()">
+            <span class="icon">⬇️</span>
+            Export HTML
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title-small">Saved Versions</h3>
+        <div class="versions-list">
+          <p class="no-versions" *ngIf="versions.length === 0">
+            No saved versions yet
+          </p>
+          <div 
+            class="version-item" 
+            *ngFor="let v of versions">
+            <div class="version-info">
+              <div class="version-name">{{v.name}}</div>
+              <div class="version-title">{{v.title}}</div>
+            </div>
+            <div class="version-actions">
+              <button class="btn-load" (click)="loadVersion(v)">Load</button>
+              <button class="btn-del" (click)="deleteVersion(v.id)">Delete</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
