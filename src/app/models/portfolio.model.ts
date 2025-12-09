@@ -9,6 +9,7 @@ export interface Portfolio {
   about?: string;
   email?: string;
   phone?: string;
+  photo?: string;
   skills: Skill[];
   education: Education[];
   projects: ProjectItem[];

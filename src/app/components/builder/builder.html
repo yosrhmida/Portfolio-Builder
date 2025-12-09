@@ -1,5 +1,4 @@
 <div class="app-container">
-  <!-- Header -->
   <div class="header-section">
     <div class="header-card">
       <h1 class="main-title">Portfolio Builder</h1>
@@ -29,6 +28,25 @@
       <div class="card">
         <h2 class="card-title">Basic Information</h2>
         <div class="form-group">
+
+          <!-- ADDED: PROFILE PHOTO UPLOAD -->
+          <label class="photo-label">Profile Photo</label>
+          <label class="upload-button">
+            <span class="upload-text">📷 Choose Photo</span>
+            <input 
+              type="file" 
+              accept="image/*"
+              (change)="onPhotoSelected($event)"
+              style="display: none;"
+            />
+          </label>
+          <img 
+            *ngIf="model.photo" 
+            [src]="model.photo"
+            class="preview-photo"
+          />
+          <!-- END PHOTO FEATURE -->
+
           <input 
             class="input-field" 
             placeholder="Full Name"
@@ -151,6 +169,15 @@
     <div class="preview-panel" *ngIf="activeTab === 'preview'">
       <div class="preview-card">
         <div class="preview-header">
+
+          <!-- ADDED: PREVIEW PHOTO -->
+          <img 
+            *ngIf="model.photo" 
+            [src]="model.photo"
+            class="preview-photo-large"
+          />
+          <!-- END PREVIEW PHOTO -->
+
           <h1 class="preview-name">{{model.name || 'Your Name'}}</h1>
           <p class="preview-title">{{model.title || 'Your Title'}}</p>
           <p class="preview-about">{{model.about || 'Your professional summary will appear here...'}}</p>

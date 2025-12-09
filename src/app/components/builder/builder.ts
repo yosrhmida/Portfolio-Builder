@@ -86,6 +86,18 @@ export class BuilderComponent implements OnInit {
     alert('Saved locally'); 
   }
 
+  onPhotoSelected(event: any) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = () => {
+    this.model.photo = reader.result as string;
+  };
+  reader.readAsDataURL(file);
+}
+
+
   loadVersion(v: Portfolio) { 
     this.model = JSON.parse(JSON.stringify(v)); 
   }
